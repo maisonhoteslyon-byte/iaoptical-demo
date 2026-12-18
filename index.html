@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IAOPTICAL – Démo</title>
+<style>
+:root{color-scheme:light;--bg:#f3f4fb;--card:#fff;--ink:#1d2433;--mute:#5d6578;--line:#e6e8f2;--acc:#5b3df5;--ok:#0f8a4a;--err:#d92d20;--warn:#c2410c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+a{color:var(--acc);cursor:pointer}
+.demo{background:#111827;color:#fff;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 16px;font-size:14px;text-align:center}
+.demo b{color:#fde68a}
+.demo button{padding:7px 14px;font-size:14px;background:linear-gradient(135deg,#f97316,#ef4444)}
+header{background:linear-gradient(110deg,#5b3df5 0%,#7c3aed 45%,#0ea5e9 100%);padding:10px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 4px 18px rgba(91,61,245,.25);position:sticky;top:0;z-index:5}
+header>b{font-size:19px;color:#fff;white-space:nowrap}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:rgba(255,255,255,.9);text-decoration:none;font-weight:600;padding:8px 13px;border-radius:99px;font-size:15px}
+nav a:hover{background:rgba(255,255,255,.16);color:#fff}nav a.on{background:#fff;color:var(--acc)}
+.moi{margin-left:auto;color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+main{max-width:1080px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 2px 10px rgba(30,30,80,.05)}
+.card.accent{border-top:4px solid var(--acc)}.card.dos{border-left:5px solid #a78bfa}
+h1{font-size:23px;margin:0 0 14px;line-height:1.2}h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px;font-weight:500}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fbfbfe;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,61,245,.15)}
+textarea{min-height:150px;font-family:ui-monospace,monospace;font-size:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.check{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin:0}.check input{width:auto}
+button,.btn{background:linear-gradient(135deg,#5b3df5,#7c3aed);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 2px 8px rgba(91,61,245,.25);min-height:44px}
+button:hover,.btn:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+button.ghost{background:#fff;color:var(--ok);border:1px solid #b7e4c7;box-shadow:none}
+button.danger{background:#fff;color:var(--err);border:1px solid #f6c7c2;box-shadow:none}
+button.go{background:linear-gradient(135deg,#10b981,#0ea5e9)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#fafaff}
+th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:#eef2f6;color:#344054;white-space:nowrap}
+.pill.prevue,.pill.en_attente{background:#fff1e0;color:var(--warn)}.pill.envoyee,.pill.livre{background:#dcfce7;color:var(--ok)}
+.pill.annulee{background:#f2f4f7;color:#667085}.pill.en_cours{background:#e0f2fe;color:#0369a1}.pill.due{background:#fee4e2;color:var(--err)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat{border-radius:16px;padding:18px;color:#fff;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(30,30,80,.12);text-decoration:none;display:block;transition:.15s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,30,80,.22)}
+.stat .ico{position:absolute;right:12px;top:8px;font-size:36px}
+.stat b{font-size:32px;display:block;line-height:1.2}.stat span{font-size:14px;font-weight:500}.stat .voir{display:block;margin-top:6px;font-size:13px;font-weight:700}
+.s1{background:linear-gradient(135deg,#f97316,#ef4444)}.s2{background:linear-gradient(135deg,#d97706,#ca8a04)}.s3{background:linear-gradient(135deg,#0ea5e9,#6366f1)}.s4{background:linear-gradient(135deg,#10b981,#059669)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mute{color:var(--mute)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.banner{background:#eef2ff;border:1px dashed #a5b4fc;color:#3730a3;border-radius:12px;padding:12px 14px;font-size:14px}
+.tab{padding:9px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-top:14px;background:#fafaff;border-radius:12px;padding:12px 14px}.infos label{margin-bottom:2px;font-size:12px}
+pre{white-space:pre-wrap;background:#fbfbfe;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;font-family:inherit;overflow-x:auto}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.how div{background:#fafaff;border-radius:12px;padding:14px}.how b{display:block;margin-bottom:4px}
+.cta{background:linear-gradient(110deg,#5b3df5,#7c3aed 50%,#0ea5e9);color:#fff;border:0}
+.cta h2{font-size:22px}.cta p{margin:0 0 14px;max-width:60ch}
+.cta button{background:#fff;color:var(--acc)}
+dialog{border:0;border-radius:20px;padding:0;max-width:460px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(20,20,60,.35)}
+dialog::backdrop{background:rgba(17,24,39,.55)}
+.dlg{padding:26px;text-align:center}.dlg .big{font-size:46px}.dlg h2{font-size:21px}.dlg p{color:var(--mute);margin:0 0 16px}
+.dlg .row{justify-content:center}
+.toast{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:600px){table{font-size:14px}.stack tr:first-child{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+@media(max-width:600px){header{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.stat:hover,button:hover{transform:none}}
+</style></head><body>
+<div class="demo">👀 <span><b>Version de démonstration</b> : magasin et clients fictifs, aucun mail n'est envoyé, rien n'est enregistré.</span><button type="button" data-cta>✨ Je veux IAOPTICAL</button></div>
+<header><b>👓 IAOPTICAL</b><nav id="nav">
+<a href="#accueil" data-v="accueil">🏠 Accueil</a>
+<a href="#clients" data-v="clients">👥 Clients</a>
+<a href="#relances" data-v="relances">📬 Relances</a>
+<a href="#parametres" data-v="parametres">⚙️ Paramètres</a>
+</nav><div class="moi">🏪 Optique des Lilas</div></header>
+<main id="app"><p>Chargement de la démo…</p></main>
+<dialog id="dlg"><div class="dlg">
+<div class="big">🔒</div>
+<h2 id="dlgT">Disponible avec l'abonnement</h2>
+<p id="dlgP">Ceci est une démo : cette action est désactivée. Avec IAOPTICAL, elle se fait en un clic dans votre magasin.</p>
+<p><b style="color:var(--ink)">Pour l'activer chez vous, répondez simplement au mail que vous avez reçu.</b><br>Je vous installe tout et je vous montre l'app avec vos vrais clients.</p>
+<div class="row"><button type="button" id="dlgOk">👍 J'ai compris</button></div>
+</div></dialog>
+<script>
+{
+const STORE = "Optique des Lilas";
+const LABELS = {relance_devis:"📝 Relance devis", merci_avis:"⭐ Remerciement + avis", suivi:"🤝 Suivi à 15 jours", renouvellement:"🔄 Renouvellement"};
+const STAT = {prevue:"⏳ Prévue", envoyee:"✅ Envoyée", annulee:"🚫 Annulée", en_attente:"📝 En attente", en_cours:"📦 À livrer", livre:"🎉 Livré"};
+const EQ = {lunettes:"👓 Lunettes", lentilles:"👁️ Lentilles"};
+
+const t0 = new Date(); t0.setHours(12,0,0,0);
+const day = n => { const d = new Date(t0); d.setDate(d.getDate()+n); return d; };
+const fr = d => d.toLocaleDateString("fr-FR");
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Données fictives : jours relatifs à aujourd'hui
+const C = [
+ {id:1, prenom:"Camille", nom:"Martin", email:"camille.martin@exemple.fr", enfant:0, dos:[{type:"devis", eq:"lunettes", d:-2, st:"en_attente"}]},
+ {id:2, prenom:"Lucas", nom:"Bernard", email:"lucas.bernard@exemple.fr", enfant:0, dos:[{type:"vente", eq:"lunettes", d:-5, st:"en_cours"}]},
+ {id:3, prenom:"Emma", nom:"Petit", email:"famille.petit@exemple.fr", enfant:1, dos:[{type:"devis", eq:"lunettes", d:-1, st:"en_attente"}]},
+ {id:4, prenom:"Hugo", nom:"Durand", email:"hugo.durand@exemple.fr", enfant:0, dos:[{type:"vente", eq:"lunettes", d:-22, st:"livre", liv:-15}]},
+ {id:5, prenom:"Léa", nom:"Moreau", email:"lea.moreau@exemple.fr", enfant:0, dos:[{type:"devis", eq:"lunettes", d:-9, st:"livre", liv:0}]},
+ {id:6, prenom:"Nathan", nom:"Lefebvre", email:"nathan.lefebvre@exemple.fr", enfant:0, dos:[{type:"devis", eq:"lentilles", d:-6, st:"en_attente"}]},
+ {id:7, prenom:"Chloé", nom:"Garcia", email:"chloe.garcia@exemple.fr", enfant:0, dos:[{type:"vente", eq:"lunettes", d:-372, st:"livre", liv:-365}]},
+ {id:8, prenom:"Julien", nom:"Roux", email:"julien.roux@exemple.fr", enfant:0, dos:[{type:"vente", eq:"lentilles", d:-10, st:"en_cours"}]},
+ {id:9, prenom:"Sarah", nom:"Fournier", email:"sarah.fournier@exemple.fr", enfant:0, dos:[{type:"vente", eq:"lunettes", d:-48, st:"livre", liv:-40}]},
+ {id:10, prenom:"Thomas", nom:"Girard", email:"thomas.girard@exemple.fr", enfant:0, dos:[{type:"devis", eq:"lunettes", d:-12, st:"en_cours"}]},
+];
+
+// Relances déduites des dossiers, comme le fait l'app
+const R = []; let rid = 0;
+const add = (c, kind, due, statut, info="") => R.push({id:++rid, c, kind, due, statut, info});
+for (const c of C) for (const d of c.dos) {
+  if (d.type === "devis") {
+    const due = d.d + 2;
+    if (d.st === "en_attente") add(c, "relance_devis", due, due < 0 ? "envoyee" : "prevue");
+    else add(c, "relance_devis", due, due < d.d + 1 ? "envoyee" : "annulee", "Devis validé");
+  }
+  if (d.st === "livre") {
+    add(c, "merci_avis", d.liv, d.liv < 0 ? "envoyee" : "prevue");
+    add(c, "suivi", d.liv + 15, d.liv + 15 < 0 ? "envoyee" : "prevue");
+    add(c, "renouvellement", d.liv + 365, d.liv + 365 < 0 ? "envoyee" : "prevue");
+  }
+}
+// Thomas : devis validé avant la relance
+R.filter(r => r.c.id === 10).forEach(r => { r.statut = "annulee"; r.info = "Devis validé, relance annulée"; });
+R.sort((a,b) => a.due - b.due);
+
+const dues = () => R.filter(r => r.statut === "prevue" && r.due <= 0);
+const lastEq = c => { const l = c.dos.filter(d => d.st === "livre").map(d => d.liv); return l.length ? fr(day(Math.max(...l))) : "–"; };
+const ago = n => n === 0 ? "aujourd'hui" : `il y a ${n} jour${n > 1 ? "s" : ""}`;
+const pill = s => `<span class="pill ${s}">${STAT[s]}</span>`;
+const cl = c => `<a data-client="${c.id}">${esc(c.prenom)} ${esc(c.nom)}</a>`;
+
+const TPL = {
+ relance_devis:["{magasin} : votre devis vous attend","Bonjour {prenom},\n\nVous êtes passé(e) chez {magasin} le {date} et nous vous avons remis un devis.\nAvez-vous des questions ? Nous restons à votre disposition pour en parler ou pour prendre rendez-vous.\n\nÀ bientôt,\nL'équipe {magasin}"],
+ merci_avis:["Merci pour votre confiance, {prenom}","Bonjour {prenom},\n\nMerci d'avoir choisi {magasin} pour votre nouvel équipement.\nVotre avis compte beaucoup pour nous : pourriez-vous prendre une minute pour le partager ?\n👉 Laisser un avis Google\n\nMerci et à bientôt,\nL'équipe {magasin}"],
+ suivi:["Tout se passe bien avec votre équipement ?","Bonjour {prenom},\n\nCela fait quelques jours que vous portez votre nouvel équipement. Si un réglage ou un ajustement est nécessaire, passez nous voir : c'est gratuit.\n\nL'équipe {magasin}"],
+ renouvellement:["{prenom}, il est peut-être temps de renouveler votre équipement","Bonjour {prenom},\n\nVotre dernier équipement date du {date}. Selon votre situation, vous pouvez peut-être bénéficier d'une nouvelle prise en charge par la Sécurité sociale et votre mutuelle.\nPassez nous voir pour un contrôle de la vue ou prenez rendez-vous.\n\nL'équipe {magasin}"],
+};
+const fill = (s, r) => { const d = r.c.dos[0]; const ref = r.kind === "relance_devis" ? d.d : (d.liv ?? d.d);
+  return s.replaceAll("{magasin}", STORE).replaceAll("{prenom}", r.c.prenom).replaceAll("{date}", fr(day(ref))); };
+
+const app = document.getElementById("app");
+const dlg = document.getElementById("dlg");
+const lock = (title, text) => {
+  document.getElementById("dlgT").textContent = title || "Disponible avec l'abonnement";
+  document.getElementById("dlgP").textContent = text || "Ceci est une démo : cette action est désactivée. Avec IAOPTICAL, elle se fait en un clic dans votre magasin.";
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+};
+const ctaOpen = () => lock("Envie d'IAOPTICAL dans votre magasin ? 🎉", "Vos clients relancés automatiquement, plus d'avis Google et des renouvellements qui reviennent tout seuls.");
+document.getElementById("dlgOk").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+
+const CTA = `<div class="card cta"><h2>🚀 Envie de la même chose pour votre magasin ?</h2>
+<p>Ici tout est fictif. Avec l'abonnement, IAOPTICAL est installé avec vos clients et votre boîte mail, et les relances partent toutes seules.</p>
+<button type="button" data-cta>✨ Je veux IAOPTICAL</button></div>`;
+
+const V = {};
+V.accueil = () => `
+<div class="stats">
+<a class="stat s1" href="#relances"><span class="ico">📬</span><b>${dues().length}</b><span>relances à envoyer aujourd'hui</span><span class="voir">Voir le détail ➜</span></a>
+<a class="stat s2" href="#devis"><span class="ico">📝</span><b>${C.flatMap(c=>c.dos).filter(d=>d.st==="en_attente").length}</b><span>devis en attente</span><span class="voir">Voir le détail ➜</span></a>
+<a class="stat s3" href="#livrer"><span class="ico">📦</span><b>${C.flatMap(c=>c.dos).filter(d=>d.st==="en_cours").length}</b><span>équipements à livrer</span><span class="voir">Voir le détail ➜</span></a>
+<a class="stat s4" href="#clients"><span class="ico">👥</span><b>${C.length}</b><span>clients</span><span class="voir">Voir le détail ➜</span></a>
+</div>
+<div class="card accent"><h1>✨ Nouvelle fiche : vente ou devis</h1>
+<form data-lock>
+<div class="grid">
+<div><label for="f-type">📋 Type</label><select id="f-type"><option>📝 Devis</option><option>🛍️ Vente</option></select></div>
+<div><label for="f-eq">👓 Équipement</label><select id="f-eq"><option>👓 Lunettes</option><option>👁️ Lentilles</option></select></div>
+<div><label for="f-date">📅 Date</label><input id="f-date" type="date" value="${iso(t0)}"></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div><label for="f-nom">👤 Nom</label><input id="f-nom" placeholder="Dupont"></div>
+<div><label for="f-prenom">🙂 Prénom</label><input id="f-prenom" placeholder="Marie"></div>
+<div><label for="f-mail">✉️ Mail</label><input id="f-mail" type="email" placeholder="marie@exemple.fr"></div>
+</div>
+<div class="row" style="margin-top:14px;gap:24px">
+<label class="check"><input type="checkbox" id="f-enf"> 🧒 Moins de 16 ans</label>
+<label class="check"><input type="checkbox" id="f-inf" checked> 🔔 Client informé qu'il peut recevoir des mails du magasin</label>
+</div>
+<div style="margin-top:18px"><button>➕ Créer la fiche</button></div>
+</form>
+<p class="mute" style="margin:14px 0 0;font-size:14px">💡 Un devis déclenche une relance à J+2 s'il n'est pas validé. Une livraison déclenche le remerciement avec lien d'avis Google, le suivi à 15 jours et le rappel de renouvellement.</p>
+</div>
+<div class="card"><h2>⚙️ Comment ça marche</h2><div class="how">
+<div><b>📝 Devis non signé</b>Relance automatique à J+2 si le client n'est pas revenu.</div>
+<div><b>⭐ Équipement livré</b>Remerciement le jour même avec votre lien d'avis Google.</div>
+<div><b>🤝 J+15</b>Petit mail de suivi pour proposer un ajustement gratuit.</div>
+<div><b>🔄 1 an après</b>Rappel de renouvellement : le client revient chez vous.</div>
+</div></div>
+${CTA}`;
+
+const dossiers = st => {
+  const items = C.flatMap(c => c.dos.filter(d => d.st === st).map(d => ({c, d})));
+  const titre = st === "en_attente" ? "📝 Devis en attente" : "📦 Équipements à livrer";
+  return `<div class="row" style="margin-bottom:16px;gap:10px">
+<a class="tab ${st==="en_attente"?"on":""}" href="#devis">📝 Devis en attente</a>
+<a class="tab ${st==="en_cours"?"on":""}" href="#livrer">📦 Équipements à livrer</a></div>
+<div class="card accent"><h1>${titre} <span class="pill ${st}">${items.length}</span></h1>
+<p class="mute" style="margin:0">${st==="en_attente" ? "Les devis pas encore validés. Une relance part à J+2 si le client n'a pas validé." : "Les ventes et devis validés dont l'équipement n'a pas encore été remis au client."}</p></div>
+${items.map(({c,d}) => { const nx = R.find(r => r.c === c && r.statut === "prevue"); const sent = R.filter(r => r.c === c && r.statut === "envoyee").length; const late = st==="en_attente" ? -d.d >= 2 : -d.d >= 14;
+return `<div class="card dos"><div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2 style="margin:0 0 4px">👤 ${cl(c)}</h2><div class="mute">✉️ ${esc(c.email)} · ${c.enfant ? "🧒 moins de 16 ans" : "🧑 adulte"}</div></div>
+<span class="pill ${late?"due":"en_cours"}">⏱️ ${ago(-d.d)}</span></div>
+<div class="infos">
+<div><label>Type</label>${d.type==="devis"?"📝 Devis":"🛍️ Vente"}</div>
+<div><label>Équipement</label>${EQ[d.eq]}</div>
+<div><label>Date du ${d.type}</label>📅 ${fr(day(d.d))}</div>
+<div><label>Prochaine relance</label>${nx ? "📬 " + fr(day(nx.due)) : '<span class="mute">aucune</span>'}</div>
+<div><label>Relances déjà envoyées</label>✉️ ${sent}</div>
+<div><label>Mails autorisés</label>🔔 oui</div></div>
+<div class="row" style="margin-top:14px">
+${d.st==="en_attente" ? '<button class="ghost" data-lock>👍 Devis validé</button>' : ""}
+<button class="go" data-lock>📦 Marquer livré</button><button class="danger" data-lock>✖️ Annuler</button>
+<a class="btn" data-client="${c.id}" style="margin-left:auto">Fiche client ➜</a></div></div>`; }).join("")}`;
+};
+V.devis = () => dossiers("en_attente");
+V.livrer = () => dossiers("en_cours");
+
+V.clients = () => `<div class="card"><form class="row" data-search><input id="q" placeholder="🔍 Rechercher un client (nom, prénom ou mail)" style="flex:1 1 240px" aria-label="Rechercher un client"><button>🔍 Rechercher</button></form></div>
+<div class="card"><h2>👥 Clients</h2><table class="stack" id="tcl"></table></div>`;
+const clientRows = q => { q = (q||"").toLowerCase();
+  const rows = C.filter(c => !q || `${c.nom} ${c.prenom} ${c.email}`.toLowerCase().includes(q));
+  return `<tr><th>Client</th><th>Mail</th><th>Dernier équipement</th><th>En cours</th><th></th></tr>` +
+  (rows.map(c => { const a = c.dos.filter(d=>d.st==="en_attente").length, l = c.dos.filter(d=>d.st==="en_cours").length;
+   return `<tr><td><a data-client="${c.id}"><b>${esc(c.nom)}</b> ${esc(c.prenom)}</a></td><td class="mute">${esc(c.email)}</td><td>${lastEq(c)}</td>
+<td>${a?`<span class="pill en_attente">📝 ${a} devis</span> `:""}${l?`<span class="pill en_cours">📦 ${l} à livrer</span>`:""}</td><td><a class="btn" data-client="${c.id}">Ouvrir ➜</a></td></tr>`; }).join("")
+   || `<tr><td colspan="5" class="mute">🫥 Aucun client trouvé.</td></tr>`); };
+
+V.client = id => { const c = C.find(x => x.id === id); if (!c) return V.clients();
+  const rs = R.filter(r => r.c === c);
+  return `<div class="card accent"><h1>👤 ${esc(c.prenom)} ${esc(c.nom)}</h1>
+<p class="mute" style="margin:0">✉️ ${esc(c.email)} · ${c.enfant ? "🧒 moins de 16 ans" : "🧑 adulte"} · 🔔 informé des relances</p></div>
+<div class="card"><h2>🧾 Devis et ventes</h2><table class="stack"><tr><th>Date</th><th>Type</th><th>Équipement</th><th>Statut</th><th>Actions</th></tr>
+${c.dos.map(d => `<tr><td>📅 ${fr(day(d.d))}</td><td>${d.type==="devis"?"📝 Devis":"🛍️ Vente"}</td><td>${EQ[d.eq]}</td>
+<td>${d.st==="livre" ? `<span class="pill livre">🎉 Livré le ${fr(day(d.liv))}</span>` : pill(d.st)}</td>
+<td><div class="row">${d.st==="en_attente"?'<button class="ghost" data-lock>👍 Devis validé</button>':""}${d.st!=="livre"?'<button class="go" data-lock>📦 Marquer livré</button>':""}</div></td></tr>`).join("")}
+</table></div>
+<div class="card"><h2>📬 Relances</h2><table class="stack"><tr><th>Prévue le</th><th>Relance</th><th>Statut</th><th>Détail</th><th></th></tr>
+${rs.map(r => `<tr><td>📅 ${fr(day(r.due))}</td><td><b>${LABELS[r.kind]}</b></td><td>${pill(r.statut)}</td><td class="mute">${esc(r.info)}</td><td><a data-apercu="${r.id}">👁️ Aperçu</a></td></tr>`).join("") || '<tr><td colspan="5" class="mute">🫥 Aucune relance.</td></tr>'}
+</table></div>
+<button class="danger" data-lock>🔕 Désinscrire ce client (il ne recevra plus aucun mail)</button>`; };
+
+const FILTERS = [["dues","🔥 À envoyer aujourd'hui"],["prevue","⏳ Prévues"],["envoyee","✅ Envoyées"],["annulee","🚫 Annulées"],["toutes","📚 Toutes"]];
+let filt = "dues";
+V.relances = () => `<div class="card row" style="justify-content:space-between">
+<div class="row"><label for="filt" style="margin:0">🔎 Statut</label><select id="filt" style="width:auto">${FILTERS.map(([v,l]) => `<option value="${v}" ${v===filt?"selected":""}>${l}</option>`).join("")}</select></div>
+<button class="go" data-lock>🚀 Envoyer maintenant les relances dues</button></div>
+<div class="card"><h2>📬 Relances</h2><table class="stack" id="trel"></table>
+<p class="mute" style="font-size:14px">⏱️ L'app envoie aussi seule les relances dues toutes les 15 minutes.</p></div>${CTA}`;
+const relRows = () => { const rows = filt === "dues" ? dues() : filt === "toutes" ? R : R.filter(r => r.statut === filt);
+  return `<tr><th>Prévue le</th><th>Client</th><th>Relance</th><th>Statut</th><th></th></tr>` +
+  (rows.map(r => `<tr><td>📅 ${fr(day(r.due))}${r.statut==="prevue"&&r.due<=0?' <span class="pill due">🔥 due</span>':""}</td><td>${cl(r.c)}</td><td><b>${LABELS[r.kind]}</b></td><td>${pill(r.statut)}</td><td><a data-apercu="${r.id}">👁️ Aperçu</a></td></tr>`).join("")
+   || '<tr><td colspan="5" class="mute">🫥 Rien ici.</td></tr>'); };
+
+V.apercu = id => { const r = R.find(x => x.id === id); if (!r) return V.relances();
+  const [s, b] = TPL[r.kind];
+  return `<div class="card accent"><h1>👁️ Aperçu : ${LABELS[r.kind]}</h1>
+<p>📨 <b>À :</b> ${esc(r.c.prenom)} ${esc(r.c.nom)} &lt;${esc(r.c.email)}&gt;<br>🏪 <b>De :</b> ${STORE} &lt;contact@optique-des-lilas.fr&gt;<br>🏷️ <b>Objet :</b> ${esc(fill(s, r))}</p>
+<pre>${esc(fill(b, r))}\n\n<span class="mute" style="font-size:13px">Vous ne souhaitez plus recevoir nos mails ? Se désinscrire</span></pre>
+<div class="row"><a class="btn" data-back>⬅️ Retour</a><button class="go" data-lock>📤 Envoyer ce mail</button></div></div>
+<p class="banner">💡 Le nom du magasin, le prénom du client et les dates sont remplis tout seuls. Tous les textes se modifient dans Paramètres.</p>`; };
+
+V.parametres = () => `<form data-lock>
+<div class="card accent"><h1>🏪 Mon magasin</h1><div class="grid">
+<div><label for="p-nom">Nom du magasin</label><input id="p-nom" value="${STORE}"></div>
+<div><label for="p-mail">Mail du magasin</label><input id="p-mail" value="contact@optique-des-lilas.fr"></div>
+<div><label for="p-avis">Lien vers vos avis Google</label><input id="p-avis" value="https://g.page/r/votre-fiche/review"></div></div></div>
+<div class="card"><h2>⏱️ Délais des relances</h2><div class="grid">
+<div><label for="p-d1">Relance devis (jours)</label><input id="p-d1" type="number" value="2"></div>
+<div><label for="p-d2">Suivi après livraison (jours)</label><input id="p-d2" type="number" value="15"></div>
+<div><label for="p-d3">Renouvellement adulte (jours)</label><input id="p-d3" type="number" value="365"></div>
+<div><label for="p-d4">Renouvellement enfant (jours)</label><input id="p-d4" type="number" value="365"></div></div></div>
+<div class="card"><h2>✉️ Textes des mails</h2>
+${Object.keys(TPL).map(k => `<div style="margin-bottom:16px"><label for="t-${k}">${LABELS[k]}</label><input id="t-${k}s" value="${esc(TPL[k][0])}" aria-label="Objet ${LABELS[k]}" style="margin-bottom:6px"><textarea id="t-${k}">${esc(TPL[k][1])}</textarea></div>`).join("")}
+<p class="mute" style="font-size:14px">Variables : {prenom}, {magasin}, {date}</p></div>
+<div class="card"><h2>📮 Envoi des mails</h2><p class="mute" style="margin-top:0">Connexion à la boîte mail du magasin (Gmail, Outlook…), faite avec vous à l'installation.</p>
+<button>💾 Enregistrer</button></div></form>`;
+
+const VIEWS = ["accueil","devis","livrer","clients","relances","parametres"];
+let sub = null; // {v:"client"|"apercu", id}
+const render = () => {
+  const h = location.hash.slice(1); const v = VIEWS.includes(h) ? h : "accueil";
+  const nv = sub ? (sub.v === "client" ? "clients" : "relances") : (v === "devis" || v === "livrer" ? "accueil" : v);
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === nv));
+  app.innerHTML = sub ? V[sub.v](sub.id) : V[v]();
+  const tcl = document.getElementById("tcl"); if (tcl) tcl.innerHTML = clientRows("");
+  const trel = document.getElementById("trel"); if (trel) trel.innerHTML = relRows();
+  window.scrollTo(0, 0);
+};
+let prev = null;
+addEventListener("hashchange", () => { sub = null; render(); });
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-client],[data-apercu],[data-lock],[data-cta],[data-back]"); if (!t) return;
+  if (t.matches("form[data-lock]")) return;
+  e.preventDefault();
+  if (t.dataset.cta !== undefined) return ctaOpen();
+  if (t.dataset.lock !== undefined) return lock();
+  if (t.dataset.back !== undefined) { sub = prev; prev = null; return render(); }
+  if (t.dataset.client) { prev = sub; sub = {v:"client", id:+t.dataset.client}; return render(); }
+  if (t.dataset.apercu) { prev = sub; sub = {v:"apercu", id:+t.dataset.apercu}; return render(); }
+});
+document.addEventListener("submit", e => { e.preventDefault();
+  if (e.target.matches("[data-search]")) { document.getElementById("tcl").innerHTML = clientRows(document.getElementById("q").value); return; }
+  lock(); });
+document.addEventListener("input", e => { if (e.target.id === "q") document.getElementById("tcl").innerHTML = clientRows(e.target.value); });
+document.addEventListener("change", e => { if (e.target.id === "filt") { filt = e.target.value; document.getElementById("trel").innerHTML = relRows(); } });
+render();
+}
+</script>
+</body></html>
